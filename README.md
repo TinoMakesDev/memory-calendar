@@ -6,12 +6,11 @@ Built with **PySide6** (Qt 6), **Pillow** and **OpenCV**. The implementation is 
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![PySide6](https://img.shields.io/badge/PySide6-6.0%2B-41cd52.svg)](https://pypi.org/project/PySide6/)
-[![License: BSL 1.1](https://img.shields.io/badge/License-BSL%201.1-lightgrey.svg)](LICENSE)
+[![License: BSL 1.1](https://img.shields.io/badge/License-BSL%201.1-lightgrey.svg)](../LICENSE)
 
 > [**⬇️ Download latest release**](https://github.com/TinoMakesDev/memory-calendar/releases)
 
 > Status: **Memory Calendar v2.0 (Windows) / v2.0 BETA (macOS, Linux)**
-> The internal development log of this build is `CHANGELOG_v3.0.md`.
 > See [Platform Support](#platform-support) and [Status](#status) for details.
 
 ---
@@ -26,19 +25,20 @@ Built with **PySide6** (Qt 6), **Pillow** and **OpenCV**. The implementation is 
 
 ---
 
-## What's new in v3.0
+## What's new in v2.0
 
-Full details in **[CHANGELOG_v3.0.md](CHANGELOG_v3.0.md)**. Highlights:
+Full engineering details are in **[CHANGELOG_v3.0.md](../CHANGELOG_v3.0.md)** (internal development log). Highlights:
 
-- **Modular package** — the former monolith is split into 17 core modules plus `features/`, `ui/` and a transitional bridge. `Memory_Calendar.py` remains the launcher and façade. See **[ARCHITECTURE.md](ARCHITECTURE.md)**.
-- **Adjust photo** — temperature, tint, brightness, contrast, saturation, highlights, shadows, whites and sharpness with named presets, batch apply, live preview and non-destructive storage in the database (schema v3).
-- **Vector icons** — 27 painted icons replace font/emoji glyphs across the nav bar, gallery, viewer, map and slideshow.
-- **Responsive window** — minimum size is clamped to the screen, the app starts maximized, F11 is true fullscreen, and the tour overlay follows resizes.
-- **Import overlay** — a translucent, non-modal progress card with a determinate count and Cancel; a completed scan now flushes SQLite before refreshing views.
-- **Navigation** — `Calendar | Organize | All Media | Map | Settings | Help | About`; All Media keeps the shared gallery with its search/filter bar and a calendar dropdown.
-- **Map** — 64x zoom, trackpad panning, async thumbnails, cluster member lists, double-click playlists and exact viewport restore on Esc.
-- **Crop** — always re-crops against the rotated original; a full-frame crop clears only the crop.
-- **Packaging** — `tools/build_exe.py` (one folder or `--onefile`) and `tools/build_zipapp.py`.
+- **SQLite library** — `library.db` (WAL) is the live store. The old `calendar_data.json` is imported once on first start and kept only as an import/export and downgrade file.
+- **All Media + filters** — a paged gallery over the whole library with filename search, date range, kind, rating, error filters and a calendar dropdown.
+- **Ratings and non-destructive edits** — 1–5 stars, rotation, crop and a nine-field colour profile (temperature, tint, brightness, contrast, saturation, highlights, shadows, whites, sharpness) stored in the database. Originals are never rewritten.
+- **Offline map with animated previews** — public-domain world outline, clustered markers, city table, deep zoom (512x default, adjustable 128–4096x), and an animated 1–12 photo collage that pages through large clusters.
+- **Album export** — self-contained HTML (four themes) or PDF, with independent “crop and rotation” and “colour adjustments” switches, both on by default.
+- **Fullscreen slideshow** — photos only, 2/3/5/10 s or a custom interval, with fade controls and next-photo preview.
+- **Disk thumbnail cache** — rendered previews are cached on disk within a bounded store, so returning to a calendar does not re-decode everything.
+- **Per-tab memory** — Calendar returns to the same view, gallery, open photo and scroll position after visiting Organize, Settings, Help, All Media or Map.
+- **Assign event / Reset crop** — quick context-menu actions for the clicked selection.
+- **Modular package and builds** — 17 core modules plus `features/`, `ui/`; `tools/build_exe.py` (one folder or `--onefile`) and `tools/build_zipapp.py`.
 
 ---
 
@@ -48,8 +48,8 @@ Full details in **[CHANGELOG_v3.0.md](CHANGELOG_v3.0.md)**. Highlights:
 Memory_Calendar.py — launcher and compatibility façade
 memory_calendar/ — implementation (17 core modules)
   core.py          paths, constants, hotkeys, schema text, English strings
-  storage.py       MediaStore: SQLite schema v3, queries, edits, GPS, backups
-  render.py        single decode pipeline, shared LRU cache and render pool
+  storage.py       MediaStore: SQLite schema, queries, edits, GPS, backups
+  render.py        single decode pipeline, shared LRU cache, disk thumb cache
   gallery_model.py filters, paged model, tile delegate, gallery view
   gallery_ui.py    gallery host, duplicates, compatibility shim
   showcase.py      slideshow transport, album export
@@ -64,7 +64,7 @@ memory_calendar/ — implementation (17 core modules)
   settings_ui.py   Settings, Help, Organize, import overlay
   guards.py        re-entrancy decorators
   main_window.py   MainWindow controller (~6k lines)
-  features/        adjustments.py, photo_edit.py
+  features/        adjustments.py, photo_edit.py, map_overlay.py
   ui/icons.py      painted vector icons
   bridge.py        live-global synchronisation (transitional)
   app.py           QApplication, fonts, entry point
@@ -78,26 +78,61 @@ invariants, threading rules, extension guide and the bridge migration path.
 
 ## Features
 
-- 📅 **Five calendar modes** — Days, Months, Years, Events, Duplicates
-- 🗂 **All Media** — paged view of the whole library (200 rows per page) with SQL-backed search, filters and a calendar dropdown
-- 🖼 **Gallery + fullscreen viewer** — square ACDSee-style tiles, Ctrl+wheel zoom (100–400 px), rotate, crop, safe delete; Esc returns to the calendar
-- ✏️ **Non-destructive edits** — rotation, crop and colour adjustments are stored per file in the database; originals are never rewritten
-- 🎨 **Adjust photo** — temperature, tint, brightness, contrast, saturation, highlights, shadows, whites, sharpness; named presets; batch apply; live preview
-- ⭐ **Ratings** — 1–5 per file (0 clears), usable as a filter and in albums
-- 🔍 **Duplicate detection** — full SHA-256 for videos, 3-point sampling for large photos
-- 🎞 **Slideshow** — photos only, 2/3/5/10 s or a custom interval, painted transport bar, next-photo preview; Space (in the viewer) or Ctrl+L (anywhere)
-- 🗺 **Offline map** — public-domain world outline, city labels and graticule at deep zoom, clustered markers with animated 1–12 photo previews (configurable), 256x zoom and trackpad panning; no network, no tiles
-- 📚 **Album export** — self-contained HTML (four themes) or PDF; separate crop/rotation and colour-adjustment switches, both on by default; videos skipped by default
-- ⬇️ **Drag & drop** — import from Explorer/Finder, cut / copy / paste inside the app, and optional rendered crop/adjustment copies when dragging photos out
-- ↩️ **Undo / redo** — trash-backed recovery, configurable history depth
-- 🌍 **Localization** — loadable JSON language files; template export
-- ⌨️ **Customizable hotkeys** — rebind most actions (with conflict detection and platform profiles)
-- 🎨 **Themes** — Light and Dark Gray
-- 🧭 **Responsive startup** — minimum size clamped to the screen, starts maximized, F11 fullscreen
-- 🧩 **Vector icons** — painted icons instead of emoji-font glyphs, consistent on every platform
-- 🗄 **Safe file operations** — every delete goes to app-managed trash first; SQLite backups via `VACUUM INTO`; configurable trash folder and retention (7–365 days)
-- 🛡 **Safe media add** — folder scans block destructive operations until merge finishes; large scans show a non-modal translucent progress overlay with Cancel
-- 📦 **Runs from source or a build** — source package launcher, PyInstaller executable, or zipapp
+### Calendar by capture date
+
+Five modes over one library: **Days**, **Months**, **Years**, **Events** and **Duplicates**. Capture dates come from a configurable priority chain — folder name, EXIF, file modification time, file creation time — and can be re-sorted from Settings. Month and year headings are plain labels without decorative underlines.
+
+![Years view](../img/years.png)
+
+![Months view](../img/month.png)
+
+### All Media, search and filters
+
+A paged gallery over the whole library: filename search with a 250 ms debounce, photo/video/errors filters, minimum rating, six sort orders, a From/To date range and a calendar dropdown. 200 rows per page; grouping headers span the full width; selection is a tinted plate with a 3 px ring and a check badge.
+
+![All Media view](../img/all_media.png)
+
+### Gallery and fullscreen viewer
+
+Square tiles, Ctrl+wheel zoom 100–400 px, Esc returns to the calendar, and the viewer fits every frame to the window. Ratings use `1`–`5` (`0` clears) and update in place.
+
+![Gallery and viewer](../img/crop.png)
+
+### Adjust photo
+
+Nine non-destructive sliders — temperature, tint, brightness, contrast, saturation, highlights, shadows, whites, sharpness — with named presets, batch apply, live preview and a reset to the original. All values live in `library.db`.
+
+![Adjust photo](../img/adjust.png)
+
+### Duplicate finder and safe delete
+
+Full SHA-256 for videos, three-point sampling for photos over 6 MB, full hash below. Paths compare by a normalised identity, so importing the same folder twice does not invent duplicate groups. Removing duplicates goes to the app trash; one remaining copy is protected.
+
+![Duplicates view](../img/duplicates.png)
+
+### Offline map
+
+A bundled Natural Earth 110m outline with clustered markers, a searchable city table, city labels and a lat/lon graticule at depth. Zoom defaults to 512x and is adjustable from 128x to 4096x. Clicking a marker opens an animated collage (1–12 photos, configurable) that pages through large clusters; “View in viewer” opens the full-screen viewer. No network, no tiles.
+
+![Map view](../img/map.png)
+
+### Organize
+
+Calendars and events in one place: create, rename, clear, delete, export and import. Events are global virtual albums — no files are copied.
+
+![Organize view](../img/manage.png)
+
+### Settings and Help
+
+Settings covers date priorities, cache and trash, undo depth, safe media add, themes, hotkeys, language, slideshow interval, default crop ratio, placeholders, drag-and-drop render options and map options. Help contains the documentation and the guided tour.
+
+![Settings](../img/settings.png)
+
+![Help](../img/help.png)
+
+### Safe file operations
+
+Every delete goes to app-managed trash first; retention is prefix-scoped (`mc_<timestamp>_<name>`), so foreign files in a user-chosen trash folder are never touched. SQLite backups use `VACUUM INTO` and keep 20 snapshots.
 
 ---
 
@@ -127,15 +162,13 @@ Please treat macOS and Linux builds as BETA. If you encounter issues, please sub
   Ctrl+Z restores. **Auto-cleanup is prefix-scoped:** only files
   matching the `mc_<timestamp>_<filename>.<ext>` pattern (created by
   Memory Calendar itself) are ever removed by retention. Any other
-  file in the trash folder is user-owned and left alone. This makes
-  it safe to point trash at a folder with existing data if needed,
-  though a dedicated empty folder is still recommended.
+  file in the trash folder is user-owned and left alone.
 - **Undo snapshot** is taken before every destructive operation (delete,
   paste, dedup, event assignment). Configurable depth (1–200, default 30).
-- **The library is a transactional SQLite database** (`library.db`, WAL,
-  schema v3). Snapshots are written with `VACUUM INTO` into
-  `calendar_backups/` automatically when the file count drops sharply, and
-  once right after the v1 import. The old whole-document JSON rewrite is gone.
+- **The library is a transactional SQLite database** (`library.db`, WAL).
+  Snapshots are written with `VACUUM INTO` into `calendar_backups/`
+  automatically when the file count drops sharply, and once right after
+  the v1 import.
 - **The render cache key includes the edit state** (rotation, crop,
   adjustment signature, `edit_rev`), so an edited file can never show stale
   pixels.
@@ -144,9 +177,8 @@ Please treat macOS and Linux builds as BETA. If you encounter issues, please sub
 - **Do not point it at a folder you don't have a separate backup of.**
   The app is a gallery, not a backup tool.
 
-See `KNOWN_LIMITATIONS.txt` for the full honest list of behaviours that
-look like bugs but are by design — including the v2/v3 trade-offs around the
-SQLite library, non-destructive edits, the offline map and album export.
+See **[KNOWN_LIMITATIONS.txt](../KNOWN_LIMITATIONS.txt)** for the full honest list of behaviours that
+look like bugs but are by design.
 
 ---
 
@@ -159,7 +191,6 @@ SQLite library, non-destructive edits, the offline map and album export.
   depend on)
 - **opencv-python ≥ 4.5**
 - **sqlite3** — bundled with Python's standard library; no extra install.
-  This is the library backend.
 - *(optional)* **pillow-heif** — enables HEIC/HEIF preview and thumbnail
   support. Without it, HEIC files are visible in the gallery but some
   operations are limited (the app refuses rather than corrupts).
@@ -209,10 +240,6 @@ py dist/MemoryCalendar.pyz
 A zipapp is one file but **not an executable**: it needs an installed
 Python 3.9+ with the dependencies above.
 
-`--windowed` (a.k.a. `--noconsole`) is fine — the app handles
-`sys.stderr is None` explicitly (Qt / OpenCV warnings from video
-decoding are suppressed through a refcounted fd guard).
-
 ---
 
 ## Where your data lives
@@ -227,21 +254,18 @@ Inside:
 
 ~~~
 config.json — settings
-library.db — the live library (SQLite, WAL, schema v3;
- includes the files.adjustments column)
+library.db — the live library (SQLite, WAL; includes the
+ files.adjustments column)
 calendar_data.json — v1 import/export only; NOT written
- by v2+
+ by the current app
 calendar_data.json.pre-v2.bak — copy made on the first
- v2/v3 start when a v1 JSON exists,
- kept for downgrading
+ start when a v1 JSON exists, kept for downgrading
 calendar_backups/ — SQLite snapshots (library_<ts>.db,
  keep = 20)
 trash/ — deleted files, auto-cleaned after 7–365 days
- (configurable in Settings; folder can be
- changed). Only prefix-matched files
- (^mc_<ts>_) are removed by retention —
- foreign files in this folder are left alone
-thumb_cache/ — generated thumbnails
+ (configurable in Settings; only prefix-matched
+ files are removed by retention)
+thumb_cache/ — generated thumbnails (bounded disk cache)
 logs/app.log — rotating log (2 MB × 4)
 ~~~
 
@@ -250,15 +274,14 @@ Back up that directory to snapshot your calendar. That now includes
 mode, it is safest to back up with the app closed, or simply keep the
 `calendar_backups/library_*.db` snapshots the app writes for you
 (restorable from Settings → Restore from backup). Your **photos**
-themselves are never moved or modified by an edit: rotation, crop and
-adjustments live in the database (see the Safety model above).
+themselves are never moved or modified by an edit.
 
 ---
 
 ## Upgrading from v1.x / v2.x
 
 If a v1 `calendar_data.json` is present and `library.db` does not exist yet,
-the first v2/v3 start:
+the first start:
 
 1. Copies the JSON next to it as `calendar_data.json.pre-v2.bak`.
 2. Imports it into `library.db`: calendars, dates, paths, events,
@@ -268,33 +291,30 @@ the first v2/v3 start:
    instead of a silently truncated one.
 4. Writes a `library_*.db` snapshot right after the import.
 
-Upgrading **v2.x → v3.x requires no action**: schema v3 adds one nullable
-`files.adjustments` column with an additive `ALTER TABLE` on first start.
-Existing ratings, rotations, crops and GPS values are preserved.
+Upgrading an existing `library.db` requires no action: schema changes are
+additive, and existing ratings, rotations, crops and GPS values are preserved.
 
 The original `calendar_data.json` is left untouched and is never written
-by v2+. That means **going back to a v1 build still works**: the old build
-reads the retained `calendar_data.json` (or the `.pre-v2.bak` copy) and
-runs as before. The flip side is documented: a v1 build started after v2
-will not see files, ratings or edits created later — see
-`KNOWN_LIMITATIONS.txt` L7.
+by the current app. That means **going back to a v1 build still works**: the
+old build reads the retained `calendar_data.json` (or the `.pre-v2.bak` copy)
+and runs as before. A v1 build started after v2 will not see files, ratings
+or edits created later — see `KNOWN_LIMITATIONS.txt` L7.
 
 ---
 
 ## Documentation
 
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** — layers, dependency direction,
-  data flow, invariants, threading rules, extension guide.
-- **[KNOWN_LIMITATIONS.txt](KNOWN_LIMITATIONS.txt)** — behaviours that
+- **`ARCHITECTURE.md`** — layers, dependency direction, data flow,
+  invariants, threading rules, extension guide.
+- **[KNOWN_LIMITATIONS.txt](../KNOWN_LIMITATIONS.txt)** — behaviours that
   look like bugs but are intentional, cosmetic, or accepted trade-offs.
   Many entries with rationale. Read this before filing an issue.
-- **tests/** — headless suites that isolate the user profile to a temp
-  folder: `smoke_test.py` (42 checks), `v2_functional.py` (60),
-  `v3_functional.py` (116), `v4_functional.py` (122),
-  `v5_functional.py` (90). See `tests/README.md`.
+- **[CHANGELOG_v3.0.md](../CHANGELOG_v3.0.md)** — internal development log.
+- **`tests/`** — headless suites that isolate the user profile to a temp
+  folder: smoke plus v2–v5 functional runs.
 
 **Project policy:** patches are accepted only when they prevent data
-loss, file corruption, or an application crash. 
+loss, file corruption, or an application crash.
 
 ---
 
@@ -311,28 +331,6 @@ loss, file corruption, or an application crash.
 
 ---
 
-## Screenshots
-
-### Calendar views
-| Days | Years |
-|---|---|
-| ![Days view](screenshots/days.png) | ![Years view](screenshots/years.png) |
-
-### Gallery & Viewer
-| Gallery | Viewer |
-|---|---|
-| ![Gallery view](screenshots/gallery.png) | ![Viewer](screenshots/viewer.png) |
-
-### Duplicates & Settings
-| Duplicates | Settings & Hotkeys |
-|---|---|
-| ![Duplicates view](screenshots/duplicates.png) | ![Settings & Hotkeys](screenshots/settings_and_hotkeys.png) |
-
-### Manage
-![Manage view](screenshots/manage.png)
-
----
-
 ## Contributing
 
 1. **Before you file a bug**, grep `KNOWN_LIMITATIONS.txt` for your scenario. Most likely it's already
@@ -346,8 +344,7 @@ loss, file corruption, or an application crash.
  only if they don't touch working code paths. Data-safety changes
  require a repro of the underlying defect first.
 4. If you're proposing a **new** limitation rather than a bug, add it to
- `KNOWN_LIMITATIONS.txt`. Never patch behaviour silently — every change to
- safety-relevant code must have a rationale in `KNOWN_LIMITATIONS.txt`.
+ `KNOWN_LIMITATIONS.txt`. Never patch behaviour silently.
 
 ---
 
@@ -367,11 +364,6 @@ This project is licensed under the **Business Source License 1.1 (BSL 1.1)**.
 - ⏳ **No automatic open-source conversion** is scheduled. This is a
  **source-available** project, not an OSI-approved open-source project.
 
-BSL 1.1 is deliberately chosen over a pure open-source license: it keeps
-the code readable, forkable, and modifiable for the community, while
-ensuring that larger commercial users contribute back. Small teams and
-individuals get the tool for free; larger organizations buy a license.
-
 ### Commercial license tiers
 
 Priced **per company**, not per seat. Annual subscription. One
@@ -388,40 +380,17 @@ by TinoMakesDev.
 
 **Current pricing and purchase:** see the subscription page on
 [lava.top](https://app.lava.top/tinomakesdev?tabId=subscriptions).
-Prices may change for new subscribers over time; existing subscriptions
-keep the price they were purchased at for the duration of that
-subscription year.
-
-### How to verify a commercial license
-
-A valid commercial license is established by **both** of the following:
-
-1. An **active annual subscription** purchased through lava.top, and
-2. A **payment receipt / invoice** issued by lava.top.
-
-The lava.top invoice is the primary financial document for accounting
-and tax purposes. Each subscription year also unlocks a **license code
-document** in the subscribers-only section of the lava.top page — a
-supplementary confirmation document for internal reporting and audits.
-
-### Supporting the project
-
-The application includes optional donation buttons (Buy Me a Coffee,
-Feed My Cat, Support the Author). These are entirely optional — the
-application is fully functional without them. Donations do **not** grant
-a commercial license; they are a voluntary thank-you.
 
 ### Full license text
 
-See [`LICENSE`](LICENSE) for the complete BSL 1.1 text with parameters.
+See [`LICENSE`](../LICENSE) for the complete BSL 1.1 text with parameters.
 
 ---
 
 ## Support
 
 The app includes three optional support buttons in the navigation bar
-(Telegram, Lava.top, Donate), and the donation links below are always
-available. These are **optional** — the app is fully functional without them.
+(Telegram, Lava.top, Donate). These are **optional** — the app is fully functional without them.
 
 - ☕ [Buy me a coffee](https://app.lava.top/products/c3372120-4da5-4016-9cf8-37872efcfd7d)
 - 🐈 [Feed my cat](https://app.lava.top/products/ae4d67de-490a-4c41-a52e-971f431a0ead)
