@@ -82,53 +82,53 @@ invariants, threading rules, extension guide and the bridge migration path.
 
 Five modes over one library: **Days**, **Months**, **Years**, **Events** and **Duplicates**. Capture dates come from a configurable priority chain — folder name, EXIF, file modification time, file creation time — and can be re-sorted from Settings. Month and year headings are plain labels without decorative underlines.
 
-![Years view](screenshots/years.png)
+![Years view](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/years.png)
 
-![Months view](screenshots/month.png)
+![Months view](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/month.png)
 
 ### All Media, search and filters
 
 A paged gallery over the whole library: filename search with a 250 ms debounce, photo/video/errors filters, minimum rating, six sort orders, a From/To date range and a calendar dropdown. 200 rows per page; grouping headers span the full width; selection is a tinted plate with a 3 px ring and a check badge.
 
-![All Media view](screenshots/all_media.png)
+![All Media view](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/all_media.png)
 
 ### Gallery and fullscreen viewer
 
 Square tiles, Ctrl+wheel zoom 100–400 px, Esc returns to the calendar, and the viewer fits every frame to the window. Ratings use `1`–`5` (`0` clears) and update in place.
 
-![Gallery and viewer](screenshots/crop.png)
+![Gallery and viewer](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/crop.png)
 
 ### Adjust photo
 
 Nine non-destructive sliders — temperature, tint, brightness, contrast, saturation, highlights, shadows, whites, sharpness — with named presets, batch apply, live preview and a reset to the original. All values live in `library.db`.
 
-![Adjust photo](screenshots/adjust.png)
+![Adjust photo](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/adjust.png)
 
 ### Duplicate finder and safe delete
 
 Full SHA-256 for videos, three-point sampling for photos over 6 MB, full hash below. Paths compare by a normalised identity, so importing the same folder twice does not invent duplicate groups. Removing duplicates goes to the app trash; one remaining copy is protected.
 
-![Duplicates view](screenshots/duplicates.png)
+![Duplicates view](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/duplicates.png)
 
 ### Offline map
 
 A bundled Natural Earth 110m outline with clustered markers, a searchable city table, city labels and a lat/lon graticule at depth. Zoom defaults to 512x and is adjustable from 128x to 4096x. Clicking a marker opens an animated collage (1–12 photos, configurable) that pages through large clusters; “View in viewer” opens the full-screen viewer. No network, no tiles.
 
-![Map view](screenshots/map.png)
+![Map view](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/map.png)
 
 ### Organize
 
 Calendars and events in one place: create, rename, clear, delete, export and import. Events are global virtual albums — no files are copied.
 
-![Organize view](screenshots/manage.png)
+![Organize view](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/manage.png)
 
 ### Settings and Help
 
 Settings covers date priorities, cache and trash, undo depth, safe media add, themes, hotkeys, language, slideshow interval, default crop ratio, placeholders, drag-and-drop render options and map options. Help contains the documentation and the guided tour.
 
-![Settings](screenshots/settings.png)
+![Settings](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/settings.png)
 
-![Help](screenshots/help.png)
+![Help](https://raw.githubusercontent.com/TinoMakesDev/memory-calendar/main/version%202/screenshots/help.png)
 
 ### Safe file operations
 
