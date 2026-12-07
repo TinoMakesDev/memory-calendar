@@ -6,7 +6,7 @@ Built with **PySide6** (Qt 6), **Pillow** and **OpenCV**. The implementation is 
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![PySide6](https://img.shields.io/badge/PySide6-6.0%2B-41cd52.svg)](https://pypi.org/project/PySide6/)
-[![License: BSL 1.1](https://img.shields.io/badge/License-BSL%201.1-lightgrey.svg)](../LICENSE)
+[![License: BSL 1.1](https://img.shields.io/badge/License-BSL%201.1-lightgrey.svg)](LICENSE)
 
 > [**⬇️ Download latest release**](https://github.com/TinoMakesDev/memory-calendar/releases)
 
@@ -27,7 +27,7 @@ Built with **PySide6** (Qt 6), **Pillow** and **OpenCV**. The implementation is 
 
 ## What's new in v2.0
 
-Full engineering details are in **[CHANGELOG_v3.0.md](../CHANGELOG_v3.0.md)** (internal development log). Highlights:
+Full engineering details are in **[CHANGELOG_v3.0.md](CHANGELOG_v3.0.md)** (internal development log). Highlights:
 
 - **SQLite library** — `library.db` (WAL) is the live store. The old `calendar_data.json` is imported once on first start and kept only as an import/export and downgrade file.
 - **All Media + filters** — a paged gallery over the whole library with filename search, date range, kind, rating, error filters and a calendar dropdown.
@@ -82,53 +82,53 @@ invariants, threading rules, extension guide and the bridge migration path.
 
 Five modes over one library: **Days**, **Months**, **Years**, **Events** and **Duplicates**. Capture dates come from a configurable priority chain — folder name, EXIF, file modification time, file creation time — and can be re-sorted from Settings. Month and year headings are plain labels without decorative underlines.
 
-![Years view](../img/years.png)
+![Years view](screenshots/years.png)
 
-![Months view](../img/month.png)
+![Months view](screenshots/month.png)
 
 ### All Media, search and filters
 
 A paged gallery over the whole library: filename search with a 250 ms debounce, photo/video/errors filters, minimum rating, six sort orders, a From/To date range and a calendar dropdown. 200 rows per page; grouping headers span the full width; selection is a tinted plate with a 3 px ring and a check badge.
 
-![All Media view](../img/all_media.png)
+![All Media view](screenshots/all_media.png)
 
 ### Gallery and fullscreen viewer
 
 Square tiles, Ctrl+wheel zoom 100–400 px, Esc returns to the calendar, and the viewer fits every frame to the window. Ratings use `1`–`5` (`0` clears) and update in place.
 
-![Gallery and viewer](../img/crop.png)
+![Gallery and viewer](screenshots/crop.png)
 
 ### Adjust photo
 
 Nine non-destructive sliders — temperature, tint, brightness, contrast, saturation, highlights, shadows, whites, sharpness — with named presets, batch apply, live preview and a reset to the original. All values live in `library.db`.
 
-![Adjust photo](../img/adjust.png)
+![Adjust photo](screenshots/adjust.png)
 
 ### Duplicate finder and safe delete
 
 Full SHA-256 for videos, three-point sampling for photos over 6 MB, full hash below. Paths compare by a normalised identity, so importing the same folder twice does not invent duplicate groups. Removing duplicates goes to the app trash; one remaining copy is protected.
 
-![Duplicates view](../img/duplicates.png)
+![Duplicates view](screenshots/duplicates.png)
 
 ### Offline map
 
 A bundled Natural Earth 110m outline with clustered markers, a searchable city table, city labels and a lat/lon graticule at depth. Zoom defaults to 512x and is adjustable from 128x to 4096x. Clicking a marker opens an animated collage (1–12 photos, configurable) that pages through large clusters; “View in viewer” opens the full-screen viewer. No network, no tiles.
 
-![Map view](../img/map.png)
+![Map view](screenshots/map.png)
 
 ### Organize
 
 Calendars and events in one place: create, rename, clear, delete, export and import. Events are global virtual albums — no files are copied.
 
-![Organize view](../img/manage.png)
+![Organize view](screenshots/manage.png)
 
 ### Settings and Help
 
 Settings covers date priorities, cache and trash, undo depth, safe media add, themes, hotkeys, language, slideshow interval, default crop ratio, placeholders, drag-and-drop render options and map options. Help contains the documentation and the guided tour.
 
-![Settings](../img/settings.png)
+![Settings](screenshots/settings.png)
 
-![Help](../img/help.png)
+![Help](screenshots/help.png)
 
 ### Safe file operations
 
@@ -177,7 +177,7 @@ Please treat macOS and Linux builds as BETA. If you encounter issues, please sub
 - **Do not point it at a folder you don't have a separate backup of.**
   The app is a gallery, not a backup tool.
 
-See **[KNOWN_LIMITATIONS.txt](../KNOWN_LIMITATIONS.txt)** for the full honest list of behaviours that
+See **[KNOWN_LIMITATIONS.txt](KNOWN_LIMITATIONS.txt)** for the full honest list of behaviours that
 look like bugs but are by design.
 
 ---
@@ -306,10 +306,10 @@ or edits created later — see `KNOWN_LIMITATIONS.txt` L7.
 
 - **`ARCHITECTURE.md`** — layers, dependency direction, data flow,
   invariants, threading rules, extension guide.
-- **[KNOWN_LIMITATIONS.txt](../KNOWN_LIMITATIONS.txt)** — behaviours that
+- **[KNOWN_LIMITATIONS.txt](KNOWN_LIMITATIONS.txt)** — behaviours that
   look like bugs but are intentional, cosmetic, or accepted trade-offs.
   Many entries with rationale. Read this before filing an issue.
-- **[CHANGELOG_v3.0.md](../CHANGELOG_v3.0.md)** — internal development log.
+- **[CHANGELOG_v3.0.md](CHANGELOG_v3.0.md)** — internal development log.
 - **`tests/`** — headless suites that isolate the user profile to a temp
   folder: smoke plus v2–v5 functional runs.
 
@@ -383,7 +383,7 @@ by TinoMakesDev.
 
 ### Full license text
 
-See [`LICENSE`](../LICENSE) for the complete BSL 1.1 text with parameters.
+See [`LICENSE`](LICENSE) for the complete BSL 1.1 text with parameters.
 
 ---
 
