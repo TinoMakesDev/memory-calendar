@@ -1,0 +1,224 @@
+==============================================================================
+Memory Calendar — v3 functional test (modular build, offscreen)
+==============================================================================
+temp root : C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm
+fixtures  : C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\fixtures\alpha.jpg, C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\fixtures\beta.jpg, C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\fixtures\gamma.jpg, C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\fixtures\delta.jpg, C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\fixtures\wide_800x600.jpg
+
+=== STEP 1: package layout / module split ===
+[PASS] step 1: importlib spec created for launcher — C:\Users\EDITOR\Documents\deepseek-harness\memory_calendar\Memory_Calendar.py
+    module import time: 0.29 s
+[PASS] step 1: launcher exposes MainWindow
+[PASS] step 1: DATA_DIR isolated inside temp folder — C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\LocalAppData\MemoryCalendar
+[PASS] step 1: launcher Memory_Calendar.py exists — C:\Users\EDITOR\Documents\deepseek-harness\memory_calendar\Memory_Calendar.py
+[PASS] step 1: ARCHITECTURE.md exists — C:\Users\EDITOR\Documents\deepseek-harness\memory_calendar\ARCHITECTURE.md
+[PASS] step 1: tools/build_exe.py exists
+[PASS] step 1: tools/build_zipapp.py exists
+[PASS] step 1: memory_calendar package has >= 17 .py modules — found 26
+[PASS] step 1: mc.MainWindow comes from memory_calendar.main_window — __module__='memory_calendar.main_window'
+[PASS] step 1: mc.render_image exists and is callable — <function render_image at 0x000001C9465718A0>
+[PASS] step 1: facade exposes configure_data_root — <function configure_data_root at 0x000001C9166AAFC0>
+[PASS] step 1: DB_SCHEMA_VERSION == 3 — got 3
+--- step 1 finished in 0.29 s
+
+=== STEP 2: schema v3 additive upgrade ===
+[PASS] step 2: v2 fixture files table has no adjustments column — cols=['rating', 'rotate', 'size', 'updated_at']
+[PASS] step 2: MediaStore.ensure_schema() returned True — True
+[PASS] step 2: PRAGMA table_info(files) now contains adjustments — ok
+[PASS] step 2: schema_version upgraded to 3 — got 3
+[PASS] step 2: pre-existing file row is still readable — row='C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v3_func_emikh7jm\\fixtures\\alpha.jpg'
+[PASS] step 2: old row values preserved (rating=5, rotate=90) — rating=5, rotate=90
+[PASS] step 2: migrated row has a neutral adjustment profile — adj={'brightness': 0.0, 'contrast': 0.0, 'saturation': 0.0, 'temperature': 0.0, 'highlights': 0.0, 'shadows': 0.0, 'sharpness': 0.0}
+--- step 2 finished in 0.04 s
+
+=== STEP 3: All Media membership + calendar dropdown ===
+2026-11-29 16:38:27,112 INFO memory_calendar: trash_dir set to C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\data_main\trash
+QFontDatabase: Cannot find font directory C:/Users/EDITOR/AppData/Local/Programs/Python/Python313/Lib/site-packages/PySide6/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+[PASS] step 3: sync_state wrote A/B calendars + event-only file — True
+[PASS] step 3: query_files() default excludes event-only file C — got ['alpha.jpg', 'beta.jpg']
+[PASS] step 3: count_files() == 2 — got 2
+[PASS] step 3: combo_calendar first item is "All calendars" — items=['All calendars', 'A', 'B']
+[PASS] step 3: combo_calendar lists calendars A and B — items=['All calendars', 'A', 'B']
+[PASS] step 3: gallery model exists after open_all_media — <memory_calendar.gallery_model.MediaGalleryModel(0x1c945b647b0) at 0x000001C946883600>
+[PASS] step 3: combo_calendar contains data entry for A — idx=1
+[PASS] step 3: selecting calendar A narrows the model to A — loaded=['alpha.jpg']
+--- step 3 finished in 0.83 s
+
+=== STEP 4: scan flush before view refresh ===
+[PASS] step 4: scan_finished calls _do_save_json (force save) — sequence=['save', 'refresh']
+[PASS] step 4: scan flush happens BEFORE the view refresh — sequence=['save', 'refresh']
+[PASS] step 4: debounced save timer is stopped after the scan flush — active=False
+[PASS] step 4: newly scanned files are visible in All Media immediately — loaded=['delta.jpg', 'gamma.jpg', 'beta.jpg', 'alpha.jpg']
+--- step 4 finished in 0.27 s
+
+=== STEP 5: Esc leaves the gallery ===
+[PASS] step 5: All Media opened (stack 4) — stack=4
+[PASS] step 5: Esc changed the stack away from the gallery — stack=0
+[PASS] step 5: gallery go_back emitted exactly once — count=1
+--- step 5 finished in 0.37 s
+
+=== STEP 6: double click opens exactly once ===
+[PASS] step 6: gallery model present — <memory_calendar.gallery_model.MediaGalleryModel(0x1c945b647b0) at 0x000001C946883600>
+[PASS] step 6: gallery has file rows — rows=4
+[PASS] step 6: a file tile has a usable visualRect — first rows=[1, 2, 4, 5]
+[PASS] step 6: double click fired open_image exactly once — count=1
+[PASS] step 6: double click switched to the viewer (stack 5) — stack=5
+--- step 6 finished in 0.73 s
+
+=== STEP 7: crop relative to the original image ===
+[PASS] step 7: full render of 800x600 fixture — ok
+[PASS] step 7: full render is 800x600 — 800x600
+[PASS] step 7: cropped render is 400x300 native — 400x300
+[PASS] step 7: ignore_crop=True renders the full 800x600 — 800x600
+[PASS] step 7: CropDialog overlay loaded an image — ok
+[PASS] step 7: CropDialog overlay shows the FULL image, not the crop — 800x600 (want 800x600)
+--- step 7 finished in 0.01 s
+
+=== STEP 8: colour adjustments invalidate renders ===
+[PASS] step 8: set_adjustments() accepted one path — returned 1
+[PASS] step 8: brightness=100 makes the rendered tile brighter — mean 109.3 -> 174.7
+[PASS] step 8: colour adjustments leave the FILE BYTES untouched — sha same
+[PASS] step 8: batch set_adjustments() accepted two paths — returned 2
+[PASS] step 8: both rows carry the JSON adjustment profile — p1='{"brightness":20.0,"contrast":15.0,"saturation":10.0,"temperature":0.0,"highlights":0.0,"shadows":0.0,"sharpness":0.0}' p2='{"brightness":20.0,"contrast":15.0,"saturation":10.0,"temperature":0.0,"highlights":0.0,"shadows":0.0,"sharpness":0.0}'
+[PASS] step 8: edit_rev incremented for both batch targets — rev 3->4, 1->2
+[PASS] step 8: reset_edits() accepted two paths — returned 2
+[PASS] step 8: reset_edits() clears the adjustment profiles — ok
+--- step 8 finished in 0.00 s
+
+=== STEP 9: PhotoEditDialog batch apply ===
+[PASS] step 9: PhotoEditDialog._set_values updated dialog.values — values={'brightness': 33.0, 'contrast': 11.0}
+[PASS] step 9: batch checkbox checked for a 2-file selection — checked=True
+[PASS] step 9: PhotoEditDialog batch apply changed both files — changed=[True, True]
+--- step 9 finished in 0.06 s
+
+=== STEP 10: named presets persist ===
+[PASS] step 10: save_preset() returned True — True
+[PASS] step 10: load_presets() returns the saved preset — keys=['Black and white', 'Natural', 'V3 Test Look', 'Warm film']...
+[PASS] step 10: saved preset values survived a reload — got brightness=12.0, contrast=7.0
+--- step 10 finished in 0.00 s
+
+=== STEP 11: map async load + thumbnails ===
+[PASS] step 11: set_gps_many() stored two coordinates — returned 2
+[PASS] step 11: gps_points() returns two rows — got 2
+[PASS] step 11: MapPage finished its async load with 2 points — loading=False, points=2
+[PASS] step 11: MapPage has a WorldMapWidget — <memory_calendar.geo.WorldMapWidget(0x1c94598c3c0) at 0x000001C9468A2180>
+[PASS] step 11: world map widget holds 2 points — got 2
+[PASS] step 11: map thumbnail provider is callable — <bound method MapPage._map_thumbnail of <memory_calendar.map.MapPage(0x1c94598db60) at 0x000001C946845EC0>>
+[PASS] step 11: at least one map thumbnail callback populated _thumbs — thumbs=1
+[PASS] step 11: painting map clusters with a thumbnail does not raise — ok
+[PASS] step 11: clusterActivated delivered (lat, lon, count, paths) — got [(1.0, 2.0, 3, ['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v3_func_emikh7jm\\fixtures\\alpha.jpg'])]
+[PASS] step 11: open_photos_from_map(list) opened the viewer — stack=5
+[PASS] step 11: viewer playlist is the whole cluster list — files=['alpha.jpg', 'beta.jpg']
+--- step 11 finished in 0.33 s
+
+=== STEP 12: map viewport restored after viewer ===
+[PASS] step 12: open_photo_from_map opened the viewer — stack=5
+[PASS] step 12: viewer back returned to the map (stack 6) — stack=6
+[PASS] step 12: map zoom/center restored after returning from the viewer — zoom 8.0->8.0, center delta 0.000
+--- step 12 finished in 0.32 s
+
+=== STEP 13: empty placeholders in the calendar ===
+[PASS] step 13: with placeholders ON the May grid has all 31 day cards — got 31 day keys (items=31)
+[PASS] step 13: empty May days 01 and 31 are present — may=['2024-05-01', '2024-05-02', '2024-05-03']...
+[PASS] step 13: with placeholders OFF only the present day remains — items=['2024-05-10']
+--- step 13 finished in 0.22 s
+
+=== STEP 14: import overlay is non-modal ===
+[PASS] step 14: ScanProgressDialog is a QWidget — ScanProgressDialog
+[PASS] step 14: ScanProgressDialog is NOT a QDialog — ScanProgressDialog
+[PASS] step 14: ScanProgressDialog is non-modal — modality=WindowModality.NonModal
+[PASS] step 14: progress bar shows value 5 — value=5
+[PASS] step 14: lbl_count shows 5 and 10 — text='5 of 10 files'
+[PASS] step 14: overlay geometry covers the window — overlay=1200x820, window=1200x820
+--- step 14 finished in 0.16 s
+
+=== STEP 15: Help replays the tutorial ===
+[PASS] step 15: HelpWidget has a replay_tutorial signal — HelpWidget
+[PASS] step 15: clicking replay emits replay_tutorial once — count=1
+[PASS] step 15: start_tutorial created the OnboardingOverlay (via the signal) — <memory_calendar.onboarding.OnboardingOverlay(0x1c946f84f70, name="onboarding_overlay") at 0x000001C9468BA580>
+[PASS] step 15: tour overlay still exists after resize — <memory_calendar.onboarding.OnboardingOverlay(0x1c946f84f70, name="onboarding_overlay") at 0x000001C9468BA580>
+[PASS] step 15: tour overlay geometry matches the resized window — overlay=1180x760, window=1180x760
+--- step 15 finished in 0.46 s
+
+=== STEP 16: AssignEventDialog last event ===
+[PASS] step 16: config.json persists config['last_event']=='Trip' — path=C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm\data_main\config.json
+[PASS] step 16: AssignEventDialog preselects default_name='Trip' — current='Trip'
+--- step 16 finished in 0.00 s
+
+=== STEP 17: slideshow transport bar ===
+This plugin does not support propagateSizeHints()
+This plugin does not support raise()
+[PASS] step 17: set_state(True) switches the play button to Pause — tooltip='Pause'
+[PASS] step 17: play button has a non-null icon — ok
+[PASS] step 17: set_state(False) switches back to Play — tooltip='Play'
+[PASS] step 17: set_counter(1, 3) shows '2 of 3' — text='2 of 3'
+This plugin does not support propagateSizeHints()
+[PASS] step 17: next-preview label is visible — visible=True
+[PASS] step 17: next-preview pixmap is non-null — pixmap=<PySide6.QtGui.QPixmap(QSize(64, 51),depth=32,devicePixelRatio=1,cacheKey=0xc700000001) at 0x000001C946D2F880>
+[PASS] step 17: interval preset change emits 3 seconds — emitted=[3]
+--- step 17 finished in 0.19 s
+
+=== STEP 18: nav order / icons / force-resort ===
+[PASS] step 18: nav button 'cal' exists — <PySide6.QtWidgets.QPushButton(0x1c9453f3e30) at 0x000001C946823600>
+[PASS] step 18: nav button 'mgr' exists — <PySide6.QtWidgets.QPushButton(0x1c9453f3350) at 0x000001C946823780>
+[PASS] step 18: nav button 'all' exists — <PySide6.QtWidgets.QPushButton(0x1c9453f2c10) at 0x000001C946823680>
+[PASS] step 18: nav button 'map' exists — <PySide6.QtWidgets.QPushButton(0x1c9453f41d0) at 0x000001C946823700>
+[PASS] step 18: nav button 'set' exists — <PySide6.QtWidgets.QPushButton(0x1c9453f24d0) at 0x000001C946823800>
+[PASS] step 18: nav button 'help' exists — <PySide6.QtWidgets.QPushButton(0x1c9453f3520) at 0x000001C946823880>
+[PASS] step 18: nav button 'about' exists — <PySide6.QtWidgets.QPushButton(0x1c94549e3a0) at 0x000001C946828C00>
+[PASS] step 18: nav layout order is cal..about — order=['cal', 'mgr', 'all', 'map', 'set', 'help', 'about']
+[PASS] step 18: every nav button has a non-null icon — null icons=[]
+[PASS] step 18: btn_force_resort hidden in Days view — visible=False
+[PASS] step 18: btn_force_resort visible in Duplicates view — visible=True
+[PASS] step 18: app.main() calls window.showMaximized() — ok
+--- step 18 finished in 0.27 s
+
+=== STEP 19: comments and strings are clean ===
+[PASS] step 19: no Cyrillic in package comments/docstrings (expect 0) — 0 occurrence(s): []
+[PASS] step 19: no mojibake markers in package string literals — 0 occurrence(s): []
+[PASS] step 19: DEFAULT_LANGUAGE contains no emoji/mojibake — keys=[]
+--- step 19 finished in 0.56 s
+
+=== STEP 20: zipapp build ===
+[PASS] step 20: tools/build_zipapp.py exited 0 — rc=0, stderr=
+[PASS] step 20: dist/MemoryCalendar.pyz exists — C:\Users\EDITOR\Documents\deepseek-harness\memory_calendar\dist\MemoryCalendar.pyz
+[PASS] step 20: MemoryCalendar.pyz is a valid zip — ok
+[PASS] step 20: archive contains memory_calendar/app.py — sample=['memory_calendar/', 'memory_calendar/__init__.py', 'memory_calendar/__main__.py', 'memory_calendar/app.py', 'memory_calendar/bridge.py', 'memory_calendar/calendar.py', 'memory_calendar/core.py', 'memory_calendar/dialogs.py', 'memory_calendar/features/', 'memory_calendar/features/__init__.py', 'memory_calendar/features/adjustments.py', 'memory_calendar/features/photo_edit.py']
+[PASS] step 20: archive contains a __main__.py entry point — sample=['memory_calendar/', 'memory_calendar/__init__.py', 'memory_calendar/__main__.py', 'memory_calendar/app.py', 'memory_calendar/bridge.py', 'memory_calendar/calendar.py', 'memory_calendar/core.py', 'memory_calendar/dialogs.py', 'memory_calendar/features/', 'memory_calendar/features/__init__.py', 'memory_calendar/features/adjustments.py', 'memory_calendar/features/photo_edit.py']
+--- step 20 finished in 0.14 s
+
+==============================================================================
+SUMMARY
+==============================================================================
+  PASS : 116
+  FAIL : 0
+  XFAIL: 0
+  SKIP : 0
+
+Per-step time:
+  step  1:   0.29 s  package layout / module split
+  step  2:   0.04 s  schema v3 additive upgrade
+  step  3:   0.83 s  All Media membership + calendar dropdown
+  step  4:   0.27 s  scan flush before view refresh
+  step  5:   0.37 s  Esc leaves the gallery
+  step  6:   0.73 s  double click opens exactly once
+  step  7:   0.01 s  crop relative to the original image
+  step  8:   0.00 s  colour adjustments invalidate renders
+  step  9:   0.06 s  PhotoEditDialog batch apply
+  step 10:   0.00 s  named presets persist
+  step 11:   0.33 s  map async load + thumbnails
+  step 12:   0.32 s  map viewport restored after viewer
+  step 13:   0.22 s  empty placeholders in the calendar
+  step 14:   0.16 s  import overlay is non-modal
+  step 15:   0.46 s  Help replays the tutorial
+  step 16:   0.00 s  AssignEventDialog last event
+  step 17:   0.19 s  slideshow transport bar
+  step 18:   0.27 s  nav order / icons / force-resort
+  step 19:   0.56 s  comments and strings are clean
+  step 20:   0.14 s  zipapp build
+
+TOTAL TIME: 5.42 s
+temp data dir was: C:\Users\EDITOR\AppData\Local\Temp\mc_v3_func_emikh7jm (removed)
+real LOCALAPPDATA: C:\Users\EDITOR\AppData\Local (never used)
+RESULT: V3 FUNCTIONAL TEST PASSED
+==============================================================================

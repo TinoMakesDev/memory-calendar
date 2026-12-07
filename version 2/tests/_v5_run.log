@@ -1,0 +1,171 @@
+==============================================================================
+Memory Calendar — v5 functional test (offscreen)
+==============================================================================
+temp root : C:\Users\EDITOR\AppData\Local\Temp\mc_v5_func_g1kdo5dh
+[PASS] step 0: importlib spec created — C:\Users\EDITOR\Documents\deepseek-harness\memory_calendar\Memory_Calendar.py
+    module import time: 0.46 s
+[PASS] step 0: launcher exposes MainWindow
+[PASS] step 0: DATA_DIR isolated inside temp folder — C:\Users\EDITOR\AppData\Local\Temp\mc_v5_func_g1kdo5dh\LocalAppData\MemoryCalendar
+2026-11-29 23:41:10,901 INFO memory_calendar: trash_dir set to C:\Users\EDITOR\AppData\Local\Temp\mc_v5_func_g1kdo5dh\data_main\trash
+QFontDatabase: Cannot find font directory C:/Users/EDITOR/AppData/Local/Programs/Python/Python313/Lib/site-packages/PySide6/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+
+=== STEP 1: All Media bool signal ===
+[PASS] step 1: open_all_media(False) sets ALL_MEDIA — 'ALL_MEDIA'
+[PASS] step 1: open_all_media(False) shows rows — rowCount=4
+[PASS] step 1: open_all_media(True) still sets ALL_MEDIA — 'ALL_MEDIA'
+[PASS] step 1: bool True is not treated as an event name — 'ALL_MEDIA'
+--- step 1 finished in 0.62 s
+
+=== STEP 2: Esc / navigation ===
+[PASS] step 2: backRequested returns to the calendar — stack=0
+[PASS] step 2: backRequested clears current_gallery_context — None
+[PASS] step 2: Esc returns to the calendar — stack=0
+[PASS] step 2: All Media -> Help -> Calendar leaves stack 0 — stack=0
+[PASS] step 2: All Media -> Help -> nav Calendar leaves stack 0 — stack=0
+--- step 2 finished in 1.97 s
+
+=== STEP 3: rating real-time + reset ===
+[PASS] step 3: gallery has two files for rating — rows=2
+[PASS] step 3: key 1 stores rating 1 in SQLite — 1
+[PASS] step 3: key 1 updates model row payload immediately — payload=1
+[PASS] step 3: key 1 emits model.dataChanged — signals=1
+[PASS] step 3: key 0 clears rating in SQLite — 0
+[PASS] step 3: key 0 updates model row payload — payload=0
+[PASS] step 3: other file keeps its own rating after sort — 0
+[PASS] step 3: second file rating is 2 after sort — 2
+[PASS] step 3: typing 4 in the search box does not change ratings — 2 -> 2
+[PASS] step 3: rating_4 is in HOTKEY_ACTIONS — ok
+[PASS] step 3: rating_4 action exists — <PySide6.QtGui.QAction(0x23a41b5f7f0 text="Rating 4" toolTip="Rating 4" shortcuts=QList(QKeySequence("4")) menuRole=TextHeuristicRole enabled=true visible=true) at 0x0000023A42A7FA00>
+[PASS] step 3: rating_4 rebinds to Ctrl+Alt+4 — '4' -> 'Ctrl+Alt+4'
+--- step 3 finished in 1.40 s
+
+=== STEP 4: Ctrl+E assignment ===
+[PASS] step 4: gallery Ctrl+E adds selected file to Trip — trip=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v5_func_g1kdo5dh\\fixtures\\p1.jpg']
+[PASS] step 4: viewer Ctrl+E adds current file to Trip — trip=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v5_func_g1kdo5dh\\fixtures\\p1.jpg']
+[PASS] step 4: assign_event hotkey context is app — 'app'
+[PASS] step 4: assign_event default is Ctrl+E — 'Ctrl+E'
+[PASS] step 4: assign_event action exists — <PySide6.QtGui.QAction(0x23a41b5fc00 text="Assign event" toolTip="Assign event" shortcuts=QList(QKeySequence("Ctrl+E")) menuRole=TextHeuristicRole enabled=true visible=true) at 0x0000023A428B6F40>
+--- step 4 finished in 0.69 s
+
+=== STEP 5: duplicate identity ===
+[PASS] step 5: path_identity folds separators and case — ['c:\\users\\editor\\appdata\\local\\temp\\mc_v5_func_g1kdo5dh\\fixtures\\p1.jpg', 'c:\\users\\editor\\appdata\\local\\temp\\mc_v5_func_g1kdo5dh\\fixtures\\p1.jpg', 'c:\\users\\editor\\appdata\\local\\temp\\mc_v5_func_g1kdo5dh\\fixtures\\p1.jpg']
+2026-11-29 23:41:16,007 INFO memory_calendar: Sanitized 2 invalid entries
+[PASS] step 5: _sanitize_calendars leaves one spelling — left=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v5_func_g1kdo5dh\\fixtures\\p1.jpg'], removed=2
+[PASS] step 5: DuplicateScanThread finished — done=[{}]
+[PASS] step 5: duplicate scan has no same-identity group — bad=[]
+[PASS] step 5: on_duplicates_found drops same-identity groups — last_dups={}
+--- step 5 finished in 0.08 s
+
+=== STEP 6: album UI HTML + PDF ===
+[PASS] step 6: album dialog crop checked by default — checked=True
+[PASS] step 6: album dialog adjustments checked by default — checked=True
+[PASS] step 6: album options include_videos is False — <memory_calendar.showcase.AlbumExportOptions object at 0x0000023A42C9D160>
+[PASS] step 6: album HTML output written — 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v5_func_g1kdo5dh\\album_ui\\index.html'
+[PASS] step 6: album HTML excludes video — ok
+[PASS] step 6: album HTML asset is cropped when crop is enabled — info={'path': 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v5_func_g1kdo5dh\\album_ui\\assets\\wide_800x600.jpg', 'size': (400, 300), 'mean': 148.33333333333334, 'names': ['wide_800x600.jpg']}
+[PASS] step 6: album HTML asset is brightened when adjustments are enabled — 92.7 -> 148.3
+[PASS] step 6: album assets contain no video file — names=['wide_800x600.jpg']
+[PASS] step 6: album PDF was created — 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v5_func_g1kdo5dh\\album_ui\\Album.pdf'
+[PASS] step 6: album PDF is larger than 5 KB — size=8643
+[PASS] step 6: album without crop keeps original 800x600 — info={'path': 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v5_func_g1kdo5dh\\album_off\\assets\\wide_800x600.jpg', 'size': (800, 600), 'mean': 92.66666666666667, 'names': ['wide_800x600.jpg']}
+[PASS] step 6: album without adjustments keeps original colour — 92.7 vs 92.7
+[PASS] step 6: album both-off options report wants_render False — wants_render=False
+--- step 6 finished in 0.26 s
+
+=== STEP 7: calendar headings / placeholders ===
+[PASS] step 7: days view has no underline line item — lines=0
+[PASS] step 7: days view has no 'No photos' text item — found=[]
+[PASS] step 7: days view renders placeholder cards for the whole month — items=31
+[PASS] step 7: months view has no underline line item — lines=0
+[PASS] step 7: months view has no 'No photos' text item — found=[]
+--- step 7 finished in 0.11 s
+
+=== STEP 8: date popup styling ===
+[PASS] step 8: date_from is a QDateEdit — QDateEdit
+[PASS] step 8: date_from has a calendarWidget — <PySide6.QtWidgets.QCalendarWidget(0x23a41e1f410) at 0x0000023A42751B80>
+[PASS] step 8: date_from calendar grid is invisible — grid=False
+[PASS] step 8: date_from Saturday/Sunday use COLOR_DANGER — sat=#ef4444, sun=#ef4444, danger=#ef4444
+[PASS] step 8: date_to is a QDateEdit — QDateEdit
+[PASS] step 8: date_to has a calendarWidget — <PySide6.QtWidgets.QCalendarWidget(0x23a41e1fe60) at 0x0000023A428C5C40>
+[PASS] step 8: date_to calendar grid is invisible — grid=False
+[PASS] step 8: date_to Saturday/Sunday use COLOR_DANGER — sat=#ef4444, sun=#ef4444, danger=#ef4444
+[PASS] step 8: stylesheet contains QCalendarWidget rules — ok
+--- step 8 finished in 0.00 s
+
+=== STEP 9: map zoom / hit / collage / graticule ===
+[PASS] step 9: map MAX_ZOOM >= 256 — MAX_ZOOM=256.0
+[PASS] step 9: _hit_test reaches a marker 20px away — hit=0
+[PASS] step 9: preview shows at most map_collage_count images — paths=8
+[PASS] step 9: preview keeps more than the old four-cell maximum — paths=8
+[PASS] step 9: 6-photo collage has 6 cells — cells=6
+[PASS] step 9: 6-photo collage cells have distinct rects — unique=6
+[PASS] step 9: city labels are enabled at zoom >= 4 — show=True, zoom=4.0
+[PASS] step 9: graticule painter exists and is callable — <bound method WorldMapWidget._paint_graticule of <memory_calendar.geo.WorldMapWidget(0x23a422304a0) at 0x0000023A42A7CDC0>>
+--- step 9 finished in 0.69 s
+
+=== STEP 10: tint / temperature order ===
+[FAIL] step 10: ADJUSTMENT_FIELDS starts with temperature, tint — start=('brightness', 'contrast', 'saturation')
+[PASS] step 10: PhotoEditDialog.FIELDS_ORDER starts with temperature, tint — start=('temperature', 'tint', 'brightness')
+[PASS] step 10: tint+ moves green down and magenta/red-blue up vs tint- — tint+: g=88.0, rb=110.0; tint-: g=112.0, rb=90.0
+[PASS] step 10: old adjustment profile without tint clamps tint to 0 — tint=0.0
+--- step 10 finished in 0.00 s
+
+=== STEP 11: tutorial navigation ===
+[PASS] step 11: tutorial starts from Help — <memory_calendar.onboarding.OnboardingOverlay(0x23a41a079b0, name="onboarding_overlay") at 0x0000023A42C383C0>
+[PASS] step 11: build_tour_steps returns at least 3 steps — steps=6
+[PASS] step 11: first tutorial step switches to stack 0 — stack=0
+[PASS] step 11: step 3 switches to All Media (stack 4) — stack=4
+[PASS] step 11: step 3 show callback ran once — calls=1
+[PASS] step 11: _shown_index prevents re-running show on resize — calls=1
+[PASS] step 11: final tutorial button text is OK — 'OK'
+--- step 11 finished in 0.85 s
+
+=== STEP 12: renamed duplicate buttons ===
+[PASS] step 12: btn_force_resort mentions date/priority — 'Re-sort dates from priority'
+[PASS] step 12: btn_rescan_dups mentions duplicates — 'Find duplicates again'
+[PASS] step 12: btn_force_resort has an explanatory tooltip — 'Recompute each photo date using the date priority (EXIF, file date, folder name) and move it to the matching day'
+[PASS] step 12: btn_rescan_dups has an explanatory tooltip — 'Scan the current calendar again for files with identical content and rebuild duplicate groups'
+--- step 12 finished in 0.00 s
+
+=== STEP 13: version remains 2.0 ===
+[PASS] step 13: APP_VERSION remains 2.0 — '2.0'
+[PASS] step 13: window title contains v2.0 — 'Memory Calendar v2.0'
+--- step 13 finished in 0.00 s
+
+==============================================================================
+SUMMARY
+==============================================================================
+  FAIL  step 10: ADJUSTMENT_FIELDS starts with temperature, tint — start=('brightness', 'contrast', 'saturation')
+  PASS : 85
+  FAIL : 1
+  XFAIL: 0
+  SKIP : 0
+
+------------------------------------------------------------------------------
+FAILURE DETAIL (tracebacks)
+------------------------------------------------------------------------------
+
+[step 10] ADJUSTMENT_FIELDS starts with temperature, tint
+  detail: start=('brightness', 'contrast', 'saturation')
+
+Per-step time:
+  step  1:   0.62 s  All Media bool signal
+  step  2:   1.97 s  Esc / navigation
+  step  3:   1.40 s  rating real-time + reset
+  step  4:   0.69 s  Ctrl+E assignment
+  step  5:   0.08 s  duplicate identity
+  step  6:   0.26 s  album UI HTML + PDF
+  step  7:   0.11 s  calendar headings / placeholders
+  step  8:   0.00 s  date popup styling
+  step  9:   0.69 s  map zoom / hit / collage / graticule
+  step 10:   0.00 s  tint / temperature order
+  step 11:   0.85 s  tutorial navigation
+  step 12:   0.00 s  renamed duplicate buttons
+  step 13:   0.00 s  version remains 2.0
+
+TOTAL TIME: 7.71 s
+temp data dir was: C:\Users\EDITOR\AppData\Local\Temp\mc_v5_func_g1kdo5dh (removed)
+real LOCALAPPDATA: C:\Users\EDITOR\AppData\Local (never used)
+RESULT: V5 FUNCTIONAL TEST FAILED
+==============================================================================

@@ -1,0 +1,233 @@
+==============================================================================
+Memory Calendar — v4 functional test (offscreen)
+==============================================================================
+temp root : C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u
+[PASS] step 0: importlib spec created for launcher — C:\Users\EDITOR\Documents\deepseek-harness\memory_calendar\Memory_Calendar.py
+    module import time: 0.35 s
+[PASS] step 0: launcher exposes MainWindow
+[PASS] step 0: DATA_DIR isolated inside temp folder — C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\LocalAppData\MemoryCalendar
+2026-11-29 22:10:20,965 INFO memory_calendar: trash_dir set to C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\data_main\trash
+QFontDatabase: Cannot find font directory C:/Users/EDITOR/AppData/Local/Programs/Python/Python313/Lib/site-packages/PySide6/lib/fonts.
+Note that Qt no longer ships fonts. Deploy some (from https://dejavu-fonts.github.io/ for example) or switch to fontconfig.
+
+=== STEP 1: full-width header rows ===
+[PASS] step 1: two months produce two header rows — header rows=[0, 2]
+[PASS] step 1: GalleryView.uniformItemSizes() is False — uniform=False
+[PASS] step 1: header sizeHint spans more than 3 tile widths — header=1152x33, tile=200
+[PASS] step 1: header is not selectable — flags=ItemFlag.ItemIsEnabled
+[PASS] step 1: header is not draggable — flags=ItemFlag.ItemIsEnabled
+--- step 1 finished in 0.41 s
+
+=== STEP 2: selection strength ===
+[PASS] step 2: gallery has file rows — rows=2
+[PASS] step 2: selected tile yields selected_paths() — paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p2.jpg']
+[PASS] step 2: painting a selected tile does not raise — ok
+[PASS] step 2: selection survives selected-tile painting — now=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p2.jpg']
+[PASS] step 2: selection survives a hover/repaint pass — now=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p2.jpg']
+--- step 2 finished in 0.16 s
+
+=== STEP 3: date range filter survives Photos toggle ===
+[PASS] step 3: date range narrows the model to the range — loaded=['p1.jpg']
+[PASS] step 3: FilterBar.state() carries the date range — from=2024-05-10, to=2024-05-10
+[PASS] step 3: Photos filter keeps the date range applied — loaded=['p1.jpg'], dates=2024-05-10..2024-05-10
+[PASS] step 3: date_from is still set after Photos toggle — date_from=2024-05-10
+--- step 3 finished in 0.53 s
+
+=== STEP 4: delete / undo / redo + delete anchor ===
+[PASS] step 4: gallery has enough rows for delete — rows=26
+[FAIL] step 4: delete_anchor returns a real top path (not a header) — anchor=None, scroll=451; indexAt(0,12).valid=False, indexAt(10,12).valid=True
+2026-11-29 22:10:23,030 INFO memory_calendar: delete_selected_files: entering (stack=4, busy=True)
+2026-11-29 22:10:23,030 INFO memory_calendar: delete_selected_files: 1 item(s) selected
+2026-11-29 22:10:23,030 INFO memory_calendar: delete_selected_files: proceeding with 1 item(s)
+2026-11-29 22:10:23,032 INFO memory_calendar: move_to_trash OK: C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\fixtures\mass\mass_23.jpg -> C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\data_main\trash\mc_1795979423031581_mass_23.jpg
+2026-11-29 22:10:23,032 INFO memory_calendar: delete_selected_files done: ok=1, failed=0
+[PASS] step 4: delete removes exactly one model row immediately — 29 -> 28
+[PASS] step 4: deleted path is absent from loaded_paths — deleted=mass_23.jpg
+[PASS] step 4: SQLite membership no longer contains the deleted path — rows=0
+[PASS] step 4: deleted physical file is gone — exists=False
+2026-11-29 22:10:23,191 INFO memory_calendar: undo: entering (history=1, busy=True, focus=QPushButton)
+[PASS] step 4: undo restores the row in All Media — loaded contains=True
+[PASS] step 4: undo restores the physical file from trash — exists=True
+2026-11-29 22:10:23,552 INFO memory_calendar: move_to_trash OK: C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\fixtures\mass\mass_23.jpg -> C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\data_main\trash\mc_1795979423551563_mass_23.jpg
+[PASS] step 4: redo removes the row again — loaded=['mass_22.jpg', 'mass_21.jpg', 'mass_20.jpg', 'mass_19.jpg', 'mass_18.jpg']...
+[PASS] step 4: redo removes the physical file again — exists=False
+[PASS] step 4: restore_delete_anchor scrolls the supplied path to the top — anchor=mass_17.jpg, top=mass_17.jpg
+--- step 4 finished in 1.62 s
+
+=== STEP 5: rating keys + hotkey rebinding ===
+[PASS] step 5: gallery has a file for rating — rows=1
+[PASS] step 5: QTest key 4 sets rating 4 via the gallery view — rating=4
+[PASS] step 5: QTest key 0 clears the rating — rating=0
+[PASS] step 5: QTest key 5 in the viewer sets rating 5 — rating=5
+[PASS] step 5: rating_4 exists in the hotkey action registry — keys=['undo', 'redo', 'redo_alt', 'copy', 'cut']...
+[PASS] step 5: window._actions has rating_4 — <PySide6.QtGui.QAction(0x1695c4aff70 text="Rating 4" toolTip="Rating 4" shortcuts=QList(QKeySequence("4")) menuRole=TextHeuristicRole enabled=true visible=true) at 0x000001695CF54600>
+[PASS] step 5: rebinding rating_4 changes its shortcut — '4' -> 'Ctrl+Shift+4'
+--- step 5 finished in 0.96 s
+
+=== STEP 6: assign / remove event signals ===
+[PASS] step 6: gallery has assign_category signal — GalleryWidget
+[PASS] step 6: gallery has remove_from_event signal — GalleryWidget
+[PASS] step 6: assign_category signal reaches the window — seen=[['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg']]
+[PASS] step 6: assign_category_dialog added the file to the event — trip=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg']
+2026-11-29 22:10:25,200 INFO memory_calendar: DB backup -> library_20261129_221025_194217.db (counts 25->1 cal 25->1 cat 0->0)
+[PASS] step 6: remove_from_event signal reaches the window — seen=[['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg']]
+[PASS] step 6: remove_from_event removed the file from all events — categories={'Trip': [], 'Other': []}
+--- step 6 finished in 0.23 s
+
+=== STEP 7: album crop/adjust component flags ===
+[PASS] step 7: album TT: index.html written — run_html -> 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\album_TT\\index.html'
+[PASS] step 7: album TT: video excluded from HTML — ok
+[PASS] step 7: album TT: asset image exists — assets=C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\album_TT\assets
+[PASS] step 7: album TT: no video asset written — assets=['wide_800x600.jpg']
+[PASS] step 7: album TF: index.html written — run_html -> 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\album_TF\\index.html'
+[PASS] step 7: album TF: video excluded from HTML — ok
+[PASS] step 7: album TF: asset image exists — assets=C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\album_TF\assets
+[PASS] step 7: album TF: no video asset written — assets=['wide_800x600.jpg']
+[PASS] step 7: album FT: index.html written — run_html -> 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\album_FT\\index.html'
+[PASS] step 7: album FT: video excluded from HTML — ok
+[PASS] step 7: album FT: asset image exists — assets=C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\album_FT\assets
+[PASS] step 7: album FT: no video asset written — assets=['wide_800x600.jpg']
+[PASS] step 7: album FF: index.html written — run_html -> 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\album_FF\\index.html'
+[PASS] step 7: album FF: video excluded from HTML — ok
+[PASS] step 7: album FF: asset image exists — assets=C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u\album_FF\assets
+[PASS] step 7: album FF: no video asset written — assets=['wide_800x600.jpg']
+[PASS] step 7: TT album asset is the cropped 400x300 size — size=(400, 300)
+[PASS] step 7: TF album asset is the cropped 400x300 size — size=(400, 300)
+[PASS] step 7: FT album asset is the original 800x600 size — size=(800, 600)
+[PASS] step 7: FF album asset is the original 800x600 size — size=(800, 600)
+[PASS] step 7: TT album asset is brighter than TF — 148.3 vs 92.7
+[PASS] step 7: FT album asset is brighter than FF — 148.3 vs 92.7
+[PASS] step 7: TF and FF keep the original colour (no adjustment) — 92.7 vs 92.7
+[PASS] step 7: AlbumExportDialog crop default checked — checked=True
+[PASS] step 7: AlbumExportDialog adjustments default checked — checked=True
+[PASS] step 7: AlbumExportDialog options have include_videos=False — opts=<memory_calendar.showcase.AlbumExportOptions object at 0x000001695CF11E00>
+[PASS] step 7: AlbumExportDialog default options request rendering — wants_render=True
+--- step 7 finished in 0.40 s
+
+=== STEP 8: album options wants_render logic ===
+[PASS] step 8: options TT: wants_render() == True — got True
+[PASS] step 8: options TT: rendered == True — got True
+[PASS] step 8: options TF: wants_render() == True — got True
+[PASS] step 8: options TF: rendered == True — got True
+[PASS] step 8: options FT: wants_render() == True — got True
+[PASS] step 8: options FT: rendered == True — got True
+[PASS] step 8: options FF: wants_render() == False — got False
+[PASS] step 8: options FF: rendered == False — got False
+--- step 8 finished in 0.00 s
+
+=== STEP 9: drag-and-drop render settings ===
+[PASS] step 9: dnd off returns the original path and rendered=False — paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\wide_800x600.jpg'], rendered=False
+[PASS] step 9: dnd crop returns one rendered temp file — paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\MemoryCalendar_dnd\\wide_800x600_6018bde167.jpg'], rendered=True
+[PASS] step 9: drag crop temp image is 400x300 — size=(400, 300)
+[PASS] step 9: drag crop leaves original sha unchanged — ok
+[PASS] step 9: dnd adjustments returns a rendered temp file — paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\MemoryCalendar_dnd\\wide_800x600_6018bde167.jpg'], rendered=True
+[PASS] step 9: drag adjustment temp image is brighter — 92.7 -> 148.3
+[PASS] step 9: drag adjustments leave original sha unchanged — ok
+[PASS] step 9: dnd crop+adjustments returns rendered=True — paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\MemoryCalendar_dnd\\wide_800x600_6018bde167.jpg'], rendered=True
+--- step 9 finished in 0.24 s
+
+=== STEP 10: camera-style map preview overlay ===
+[PASS] step 10: seeded three GPS rows for map preview — returned 3
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+This plugin does not support propagateSizeHints()
+[PASS] step 10: show_preview opens the overlay — open=True
+[PASS] step 10: preview current_paths has 3 photos — paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg', 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p2.jpg', 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p3.jpg']
+[PASS] step 10: collapse emits the closed signal — closed=[1]
+[PASS] step 10: pointActivated opens a one-photo preview — open=True, paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg']
+[PASS] step 10: clusterActivated opens a two-photo preview — open=True, paths=['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg', 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p2.jpg']
+[PASS] step 10: preview viewerRequested emits (paths, first) — requests=[(['C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg', 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p2.jpg'], 'C:\\Users\\EDITOR\\AppData\\Local\\Temp\\mc_v4_func_mcn55t3u\\fixtures\\p1.jpg')]
+[PASS] step 10: map MAX_ZOOM >= 100 — MAX_ZOOM=128.0
+--- step 10 finished in 1.06 s
+
+=== STEP 11: version / tour / UI text ===
+[PASS] step 11: APP_VERSION == '2.0' — got '2.0'
+[PASS] step 11: window title contains 'v2.0' — title='Memory Calendar v2.0'
+[PASS] step 11: Help tab is shown — stack=3
+[PASS] step 11: Help replay switches to Calendar and fires the signal — fired=[1], stack=0
+[PASS] step 11: start_tutorial from Help creates the overlay — <memory_calendar.onboarding.OnboardingOverlay(0x1695d8c2720, name="onboarding_overlay") at 0x000001695CEBF680>
+[PASS] step 11: no literal t() keys missing from DEFAULT_LANGUAGE — 0 missing: []
+[PASS] step 11: tooltip QSS uses QToolTip with COLOR_TEXT/COLOR_SURFACE — ok
+--- step 11 finished in 0.85 s
+
+=== STEP 12: calendar preview memory cache ===
+[PASS] step 12: calendar draw created a day card — items=['2024-05-01', '2024-05-02', '2024-05-03', '2024-05-04', '2024-05-05', '2024-05-06', '2024-05-07', '2024-05-08', '2024-05-09', '2024-05-10', '2024-05-11', '2024-05-12', '2024-05-13', '2024-05-14', '2024-05-15', '2024-05-16', '2024-05-17', '2024-05-18', '2024-05-19', '2024-05-20', '2024-05-21', '2024-05-22', '2024-05-23', '2024-05-24', '2024-05-25', '2024-05-26', '2024-05-27', '2024-05-28', '2024-05-29', '2024-05-30', '2024-05-31']
+[PASS] step 12: same calendar data does not rebuild the scene — ok
+[PASS] step 12: different data rebuilt a new card — items=['2024-08-01', '2024-08-02', '2024-08-03', '2024-08-04', '2024-08-05', '2024-08-06', '2024-08-07', '2024-08-08', '2024-08-09', '2024-08-10', '2024-08-11', '2024-08-12', '2024-08-13', '2024-08-14', '2024-08-15', '2024-08-16', '2024-08-17', '2024-08-18', '2024-08-19', '2024-08-20', '2024-08-21', '2024-08-22', '2024-08-23', '2024-08-24', '2024-08-25', '2024-08-26', '2024-08-27', '2024-08-28', '2024-08-29', '2024-08-30', '2024-08-31']
+[PASS] step 12: prepopulated _CAL_PIX_CACHE is reused synchronously — pixmap_is_cached=True
+--- step 12 finished in 0.06 s
+
+=== STEP 13: viewer fit on next/prev ===
+[PASS] step 13: viewer loaded the first fixture — <PySide6.QtWidgets.QGraphicsPixmapItem(0x1695c2cd040, pos=0,0) at 0x000001695CF70D80>
+[PASS] step 13: next_image clears the saved transform — None
+[PASS] step 13: next_image refits the new aspect — _is_fitted=True
+[PASS] step 13: viewer transform has a positive scale — m11=5.061538461538461
+[PASS] step 13: prev_image also refits cleanly — saved=None, fitted=True
+--- step 13 finished in 0.57 s
+
+=== STEP 14: calendar headings have no text underline ===
+[PASS] step 14: days view has no all-▔ underline text item — found=[]
+[PASS] step 14: months view has no all-▔ underline text item — found=[]
+--- step 14 finished in 0.11 s
+
+=== STEP 15: background previews default on ===
+[PASS] step 15: fresh config bg_thumb_gen is True — value=True
+[PASS] step 15: Settings background-previews checkbox is checked — checked=True
+[PASS] step 15: first calendar draw does not crash — ok
+--- step 15 finished in 0.11 s
+
+=== STEP 16: buttons / labels / translations ===
+[PASS] step 16: btn_album text is 'Export photos' — text='Export photos'
+[PASS] step 16: btn_cancel resolves to 'Cancel' — got='Cancel'
+[PASS] step 16: menu_copy_path resolves to 'Copy path' — got='Copy path'
+[PASS] step 16: support Telegram tooltip is 'Join the community' — got='Join the community'
+[PASS] step 16: paste button is hidden on the calendar toolbar — hidden=True
+[PASS] step 16: labels: no literal t() keys missing — 0 missing: []
+--- step 16 finished in 0.39 s
+
+=== STEP 17: duplicate import is idempotent ===
+[PASS] step 17: first scan imported the folder — ok=True, count=2
+[PASS] step 17: second scan of the same folder keeps the path count — 2 -> 2
+[PASS] step 17: calendar has one entry per path after rescan — paths=2, unique=2
+--- step 17 finished in 0.60 s
+
+==============================================================================
+SUMMARY
+==============================================================================
+  FAIL  step 4: delete_anchor returns a real top path (not a header) — anchor=None, scroll=451; indexAt(0,12).valid=False, indexAt(10,12).valid=True
+  PASS : 121
+  FAIL : 1
+  XFAIL: 0
+  SKIP : 0
+
+------------------------------------------------------------------------------
+FAILURE DETAIL (tracebacks)
+------------------------------------------------------------------------------
+
+[step 4] delete_anchor returns a real top path (not a header)
+  detail: anchor=None, scroll=451; indexAt(0,12).valid=False, indexAt(10,12).valid=True
+
+Per-step time:
+  step  1:   0.41 s  full-width header rows
+  step  2:   0.16 s  selection strength
+  step  3:   0.53 s  date range filter survives Photos toggle
+  step  4:   1.62 s  delete / undo / redo + delete anchor
+  step  5:   0.96 s  rating keys + hotkey rebinding
+  step  6:   0.23 s  assign / remove event signals
+  step  7:   0.40 s  album crop/adjust component flags
+  step  8:   0.00 s  album options wants_render logic
+  step  9:   0.24 s  drag-and-drop render settings
+  step 10:   1.06 s  camera-style map preview overlay
+  step 11:   0.85 s  version / tour / UI text
+  step 12:   0.06 s  calendar preview memory cache
+  step 13:   0.57 s  viewer fit on next/prev
+  step 14:   0.11 s  calendar headings have no text underline
+  step 15:   0.11 s  background previews default on
+  step 16:   0.39 s  buttons / labels / translations
+  step 17:   0.60 s  duplicate import is idempotent
+
+TOTAL TIME: 9.30 s
+temp data dir was: C:\Users\EDITOR\AppData\Local\Temp\mc_v4_func_mcn55t3u (removed)
+real LOCALAPPDATA: C:\Users\EDITOR\AppData\Local (never used)
+RESULT: V4 FUNCTIONAL TEST FAILED
+==============================================================================
