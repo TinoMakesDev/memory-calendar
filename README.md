@@ -307,7 +307,6 @@ or edits created later — see `KNOWN_LIMITATIONS.txt` L7.
 - **[KNOWN_LIMITATIONS.txt](KNOWN_LIMITATIONS.txt)** — behaviours that
   look like bugs but are intentional, cosmetic, or accepted trade-offs.
   Many entries with rationale. Read this before filing an issue.
-- **[CHANGELOG_v3.0.md](CHANGELOG_v3.0.md)** — internal development log.
 - **`tests/`** — headless suites that isolate the user profile to a temp
   folder: smoke plus v2–v5 functional runs.
 
