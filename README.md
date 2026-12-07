@@ -27,8 +27,6 @@ Built with **PySide6** (Qt 6), **Pillow** and **OpenCV**. The implementation is 
 
 ## What's new in v2.0
 
-Full engineering details are in **[CHANGELOG_v3.0.md](CHANGELOG_v3.0.md)** (internal development log). Highlights:
-
 - **SQLite library** — `library.db` (WAL) is the live store. The old `calendar_data.json` is imported once on first start and kept only as an import/export and downgrade file.
 - **All Media + filters** — a paged gallery over the whole library with filename search, date range, kind, rating, error filters and a calendar dropdown.
 - **Ratings and non-destructive edits** — 1–5 stars, rotation, crop and a nine-field colour profile (temperature, tint, brightness, contrast, saturation, highlights, shadows, whites, sharpness) stored in the database. Originals are never rewritten.
